@@ -1,0 +1,34 @@
+{
+  "name": "Daily Administrative Digest Scheduler",
+  "nodes": [
+    {
+      "id": "1",
+      "name": "Schedule 08:00 WIB",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [240, 300],
+      "parameters": {
+        "rule": {"interval": [{"field": "cronExpression", "expression": "0 8 * * 1-5"}]}
+      }
+    },
+    {
+      "id": "2",
+      "name": "Build Digest Summary",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [500, 300],
+      "parameters": {
+        "method": "POST",
+        "url": "http://localhost:8090/webhook/digest",
+        "sendBody": true,
+        "jsonBody": "={{ { channel: 'ops-id', items: [] } }}"
+      }
+    }
+  ],
+  "connections": {
+    "Schedule 08:00 WIB": {
+      "main": [[{"node": "Build Digest Summary", "type": "main", "index": 0}]]
+    }
+  },
+  "settings": {"executionOrder": "v1"}
+}

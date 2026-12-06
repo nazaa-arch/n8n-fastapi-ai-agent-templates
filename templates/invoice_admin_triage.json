@@ -1,0 +1,50 @@
+{
+  "name": "ID Admin Invoice & Surat Triage Agent",
+  "nodes": [
+    {
+      "id": "1",
+      "name": "Webhook Invoice Masuk",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [240, 300],
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "admin-invoice-triage",
+        "responseMode": "responseNode"
+      }
+    },
+    {
+      "id": "2",
+      "name": "Call Agent Triage API",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [500, 300],
+      "parameters": {
+        "method": "POST",
+        "url": "http://localhost:8090/webhook/triage",
+        "sendBody": true,
+        "jsonBody": "={{ $json }}"
+      }
+    },
+    {
+      "id": "3",
+      "name": "Respond to Webhook",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [760, 300],
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ $json }}"
+      }
+    }
+  ],
+  "connections": {
+    "Webhook Invoice Masuk": {
+      "main": [[{"node": "Call Agent Triage API", "type": "main", "index": 0}]]
+    },
+    "Call Agent Triage API": {
+      "main": [[{"node": "Respond to Webhook", "type": "main", "index": 0}]]
+    }
+  },
+  "settings": {"executionOrder": "v1"}
+}

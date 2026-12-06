@@ -1,0 +1,50 @@
+{
+  "name": "RAG Knowledge Lookup Webhook Agent",
+  "nodes": [
+    {
+      "id": "1",
+      "name": "Webhook Pertanyaan SOP",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [240, 300],
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "rag-sop-qa",
+        "responseMode": "responseNode"
+      }
+    },
+    {
+      "id": "2",
+      "name": "Query RAG Agent Service",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [500, 300],
+      "parameters": {
+        "method": "POST",
+        "url": "http://localhost:8090/webhook/rag",
+        "sendBody": true,
+        "jsonBody": "={{ { query: $json.query, top_k: $json.top_k || 3 } }}"
+      }
+    },
+    {
+      "id": "3",
+      "name": "Respond RAG Answer",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [760, 300],
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ $json }}"
+      }
+    }
+  ],
+  "connections": {
+    "Webhook Pertanyaan SOP": {
+      "main": [[{"node": "Query RAG Agent Service", "type": "main", "index": 0}]]
+    },
+    "Query RAG Agent Service": {
+      "main": [[{"node": "Respond RAG Answer", "type": "main", "index": 0}]]
+    }
+  },
+  "settings": {"executionOrder": "v1"}
+}
