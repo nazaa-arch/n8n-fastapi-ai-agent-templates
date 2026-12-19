@@ -1,5 +1,7 @@
 # n8n + FastAPI AI Agent Workflow Templates
 
+[![CI](https://github.com/nazaa-arch/n8n-fastapi-ai-agent-templates/actions/workflows/ci.yml/badge.svg)](https://github.com/nazaa-arch/n8n-fastapi-ai-agent-templates/actions/workflows/ci.yml) ![Update](https://img.shields.io/badge/label-update%20%7C%202026--12--19-2ea44f) ![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)
+
 Koleksi template workflow **n8n** siap impor (`templates/`), layanan webhook & RAG agent berbasis **Python (stdlib-only)** yang kompatibel dengan pola FastAPI/n8n HTTP Request, serta klien **TypeScript** (`src/webhookClient.ts`) untuk otomasi administrasi Indonesia.
 
 ## Fitur Utama / Key Features
